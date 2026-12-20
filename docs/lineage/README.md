@@ -34,3 +34,8 @@ Phase 2 (not started; needs coordination because it uses the Congress.gov API bu
 
 ## Law provenance collection (added 2026-11-15)
 `scripts/lineage/collect_public_laws.py`: GovInfo PLAW bulk USLM XML, public laws of the 113th-119th. Checked counts match known totals for 113-118 (296, 329, 442, 344, 362, 274); 119th is partial (138 so far). One 118th law has approved_date 0001-01-01 in the source; kept as-is, flagged. Next: match law sections back to bill sections (exact hash, then shingle overlap), then benchmark review.
+
+## Legacy collection, 101st-112th (2026-12-20)
+Bill text: 190,795 versions, 1,232,429 sections (101st-112th), HF `sources/congress/lineage/`. 101st-107th from Congress.gov plain-text pages, 108th-112th from GovInfo XML (html where no XML). Sections for non-XML text come from a regex over "SEC. N." lines and are labelled `section_method='regex_heading'`; treat as approximate. Public laws 104th-112th: 4,789 laws, 141,800 sections from GovInfo html (none exist before the 104th; 106th law 32 returned not-found).
+Known gaps: source rows with duplicate (bill, version code) are collapsed (about 2.5% per Congress, e.g. 15,266 -> 14,881 in the 107th); PDF-only versions are not fetched; null-URL same-name versions in 108th-112th are guessed with suffixes 2-4; 8 versions failed after retries (3 network, 4 GovInfo error redirects, 1 more) and are recorded with fetch_status. No GovInfo or Congress.gov text exists before the 101st.
+Scripts: collect_legacy_text.py, collect_legacy_laws.py, upload_lineage.py. Nothing here is validated against a reference total yet.
